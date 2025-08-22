@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Books list</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div>
+
+        <h2>Books list</h2>
+
+        <a th:href="@{/books/new}">New book</a>
+
+        <br><br>
+
+        <form th:action="@{/books}" method="get">
+            <label for="authorId">Filter by Author:</label>
+            <select name="authorId" onchange="this.form.submit()">
+                <option value="">All Authors</option>
+                <option th:each="author : ${allAuthors}"
+                        th:value="${author.id}"
+                        th:text="${author.name}">
+                </option>
+            </select>
+            <label for="categoryId">Filter by Category:</label>
+            <select onchange="this.form.submit()">
+                <option value="">All Categories</option>
+                <option th:each="category : ${allCategories}"
+                        th:value="${category.id}"
+                        th:text="${category.name}">
+                </option>
+            </select>
+        </form>
+
+        <table border="1">
+            <tr>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Author</th>
+                <th>Start To Read</th>
+                <th>End To Read</th>
+                <th>Is Fineshed?</th>
+            </tr>
+            <tr th:each="book : ${books}">
+                <td th:text="${book.title}"></td>
+                <td th:text="${book.category}"></td>
+                <td th:text="${book.author}"></td>
+                <td th:text="${book.startToRead}"></td>
+                <td th:text="${book.endToRead}"></td>
+                <td th:text="${book.isFinished}"></td>
+                <td>
+                    <a th:href="@{/books/update/{id}(id=${book.id})}">Update</a>
+                    |
+                    <a th:href="@{/books/delete/{id}(id=${book.id})}"
+                       onclick="return confirm('You want to delete this book?')">Delete</a>
+                </td>
+            </tr>
+        </table>
+        <br>
+        <a th:href="@{/}">Back to Home</a>
+    </div>
+</body>
+</html>

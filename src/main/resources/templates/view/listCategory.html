@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Books list</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div>
+        <h2>Categories list</h2>
+        <a th:href="@{/categories/new}">New category</a>
+        <br><br>
+        <table border="1">
+            <tr>
+                <th>Name</th>
+            </tr>
+            <tr th:each="category : ${category}">
+                <td th:text="${category.name}"></td>
+                <td>
+                    <a th:href="@{/categories/update/{id}(id=${category.id})}">Update</a>
+                    |
+                    <a th:href="@{/category/delete/{id}(id=${category.id})}"
+                       onclick="return confirm('You want to delete this book?')">Delete</a>
+                </td>
+            </tr>
+        </table>
+        <br>
+        <a th:href="@{/}">Back to Home</a>
+    </div>
+</body>
+</html>

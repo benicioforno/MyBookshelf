@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${author.id} != null ? 'Edit author' : 'New author'"></title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div>
+        <h2 th:text="${author.id} != null ? 'Edit author' : 'New author'"></h2>
+        <form th:action="@{/authors}" th:object="${author}" method="post">
+            <input type="hidden" th:field="*{id}">
+            
+            <label>Name:</label>
+            <input type="text" th:field="*{name}" required><br><br>
+            
+            <button type="submit">Save</button>
+        </form>
+        <br>
+        <a th:href="@{/authors}">Back to List</a>
+    </div>
+</body>
+</html>
